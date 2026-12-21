@@ -69,9 +69,11 @@
             function tableOnChange(element) {
                 let $row = element.closest('tr');
                 let rowData = graphTable.row($row).data();
+                let dataIndex = rowData[0];
                 let dataName = rowData[1];
 
                 graphChart.dispatchAction({ type: 'legendToggleSelect', name: dataName });
+                <!-- dataIndex: dataIndex, name: dataName -->
             }
 
             function plotOnLoad(){
@@ -197,7 +199,7 @@
                 });
                 graphTable.on('mouseenter', 'tr', function() {
                     let $row = $(this).closest('tr');
-                    let rowData = table.row($row).data();
+                    let rowData = graphTable.row($row).data();
 
                     if (rowData != undefined) {
                         let dataName = rowData[1];
@@ -206,7 +208,7 @@
                 });
                 graphTable.on('mouseleave', 'tr', function() {
                     let $row = $(this).closest('tr');
-                    let rowData = table.row($row).data();
+                    let rowData = graphTable.row($row).data();
 
                     if (rowData != undefined) {
                         let dataName = rowData[1];
